@@ -615,7 +615,11 @@ function Accounts() {
   };
 
   const processImportData = async (content: string) => {
-    let importData: Array<{ email?: string; refresh_token?: string }>;
+    let importData: Array<{
+      email?: string;
+      refresh_token?: string;
+      custom_label?: string;
+    }>;
     try {
       importData = JSON.parse(content);
     } catch {
@@ -646,6 +650,25 @@ function Accounts() {
     for (const entry of validEntries) {
       try {
         await addAccount(entry.email || "", entry.refresh_token!);
+
+        const importedLabel =
+          typeof entry.custom_label === "string"
+            ? entry.custom_label.trim().slice(0, 15)
+            : "";
+
+        if (importedLabel) {
+          const latestAccounts = useAccountStore.getState().accounts;
+          const targetAccount = latestAccounts.find(
+            (acc) =>
+              acc.token.refresh_token === entry.refresh_token ||
+              (entry.email && acc.email === entry.email),
+          );
+
+          if (targetAccount) {
+            await updateAccountLabel(targetAccount.id, importedLabel);
+          }
+        }
+
         successCount++;
       } catch (error) {
         console.error("Import account failed:", error);

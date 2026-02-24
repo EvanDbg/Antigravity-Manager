@@ -1321,6 +1321,7 @@ pub fn export_accounts_by_ids(account_ids: &[String]) -> Result<crate::models::A
         .map(|acc| AccountExportItem {
             email: acc.email,
             refresh_token: acc.token.refresh_token,
+            custom_label: acc.custom_label,
         })
         .collect();
 
