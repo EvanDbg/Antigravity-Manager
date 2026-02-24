@@ -117,7 +117,7 @@
     },
     "accounts": {
         "account": "账号",
-        "search_placeholder": "搜索邮箱...",
+        "search_placeholder": "搜索邮箱或标签...",
         "all": "全部",
         "available": "可用",
         "low_quota": "低配额",

@@ -120,7 +120,7 @@
     },
     "accounts": {
         "account": "Account",
-        "search_placeholder": "Search email...",
+        "search_placeholder": "Search email or label...",
         "all": "All",
         "available": "Available",
         "low_quota": "Low Quota",

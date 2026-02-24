@@ -237,7 +237,11 @@ function Accounts() {
   const searchedAccounts = useMemo(() => {
     if (!searchQuery) return accounts;
     const lowQuery = searchQuery.toLowerCase();
-    return accounts.filter((a) => a.email.toLowerCase().includes(lowQuery));
+    return accounts.filter((a) => {
+      const emailMatched = a.email.toLowerCase().includes(lowQuery);
+      const labelMatched = (a.custom_label || "").toLowerCase().includes(lowQuery);
+      return emailMatched || labelMatched;
+    });
   }, [accounts, searchQuery]);
 
   // 计算各筛选状态下的数量 (基于搜索结果)
